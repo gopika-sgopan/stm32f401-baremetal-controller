@@ -3,6 +3,8 @@
 #include "gpio.h"
 #include "rcc.h"
 
+#define LED_ON (GPIOC->BSRR = (1U<<29))
+#define LED_OFF (GPIOC->BSRR = (1u <<13))
 
 void delay(volatile uint32_t count){
 	while(count) count--;
@@ -18,7 +20,9 @@ int main(void)
 
     /* Loop forever */
 	for(;;){
-		GPIOC->ODR ^= (1U << 13);
+		LED_ON;
+		delay(500000);
+		LED_OFF;
 		delay(500000);
 	}
 }
