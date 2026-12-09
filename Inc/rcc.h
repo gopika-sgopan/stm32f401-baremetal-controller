@@ -19,4 +19,5 @@ typedef struct{
 }RCC_TypeDef;
 
 #define RCC ((RCC_TypeDef *)RCC_BASE)
+#define RCC_AHB1ENR_GPIOCEN (1U << 2)
 #endif

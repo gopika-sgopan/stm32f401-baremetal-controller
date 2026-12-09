@@ -18,5 +18,7 @@ typedef struct {
 } GPIO_TypeDef;
 
 #define GPIOC ((GPIO_TypeDef *)GPIOC_BASE)
+#define GPIO_2BIT_Pos(PIN) ((PIN)*2)
+#define GPIO_4BIT_Pos(PIN) ((PIN)*4)
 
 #endif
